@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerLink — Jobs | Tenders | Scholarships | Rwanda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── ONE PROFESSIONAL COLOR: Navy Blue ── */
+:root{
+  --primary:#1e3a5f;
+  --primary-mid:#2a4f80;
+  --primary-light:#e8f0fb;
+  --primary-hover:#16304f;
+  --accent:#2563eb;
+  --accent-light:#dbeafe;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --serif:'Fraunces',serif;
+}
+[data-theme="light"]{
+  --bg:#f1f5f9;--surface:#ffffff;--surface2:#f8fafc;
+  --text:#0f172a;--text2:#334155;--text3:#64748b;
+  --border:#e2e8f0;--header-bg:#ffffff;
+  --shadow:rgba(30,58,95,.07);
+  --logo-ring-fill:white;
+}
+[data-theme="dark"]{
+  --bg:#0c111d;--surface:#131929;--surface2:#1a2235;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:#1e2d45;--header-bg:#131929;
+  --shadow:rgba(0,0,0,.35);
+  --logo-ring-fill:#131929;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font)}
+
+/* ── TICKER ── */
+.ticker{background:var(--primary);overflow:hidden;white-space:nowrap;padding:7px 0}
+.ticker-inner{display:inline-block;animation:tick 55s linear infinite}
+.ticker-inner span{color:#93c5fd;font-size:12px;margin:0 2.5rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HEADER ── */
+header{background:var(--header-bg);border-bottom:2px solid var(--primary);position:sticky;top:0;z-index:200;box-shadow:0 1px 6px var(--shadow)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:1.25rem;padding:0 1.5rem;height:66px}
+
+/* Logo */
+.logo-wrap{cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1;flex-shrink:0;user-select:none}
+.logo-row{display:flex;align-items:center;gap:8px}
+.logo-text{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--primary)}
+[data-theme="dark"] .logo-text{color:#93c5fd}
+.logo-slogan{font-family:var(--serif);font-style:italic;font-size:10px;color:var(--text3);letter-spacing:.5px;margin-top:3px;padding-left:44px}
+
+/* Search */
+.header-search{flex:1;display:flex;max-width:460px}
+.header-search input{flex:1;border:1.5px solid var(--border);border-right:none;border-radius:6px 0 0 6px;padding:9px 14px;font-family:var(--font);font-size:13px;outline:none;background:var(--surface2);color:var(--text)}
+.header-search input:focus{border-color:var(--accent)}
+.header-search button{background:var(--primary);color:#fff;border:none;padding:9px 18px;border-radius:0 6px 6px 0;font-size:13px;font-weight:600;cursor:pointer}
+.header-search button:hover{background:var(--primary-mid)}
+
+/* Header actions */
+.header-actions{display:flex;gap:.6rem;margin-left:auto;align-items:center}
+.theme-btn{background:none;border:1.5px solid var(--border);border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text2)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+.admin-btn{background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}
+.admin-btn:hover{background:var(--primary-mid)}
+
+/* ── NAV ── */
+nav{background:var(--primary);position:sticky;top:66px;z-index:199}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;padding:0 1.5rem;overflow-x:auto}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-link{color:rgba(255,255,255,.6);font-size:13px;font-weight:600;padding:12px 16px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:5px;border-bottom:2px solid transparent}
+.nav-link:hover{color:#fff;border-bottom-color:rgba(255,255,255,.4)}
+.nav-link.active{color:#fff;border-bottom-color:#fff}
+.nav-cnt{background:rgba(255,255,255,.2);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px}
+
+/* ── LAYOUT ── */
+.layout{max-width:1200px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:1fr 290px;gap:1.5rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+/* ── SECTION HEADS ── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem}
+.sec-label{font-size:15px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+.sec-label::before{content:'';width:3px;height:18px;border-radius:2px;background:var(--primary);flex-shrink:0}
+.see-all{font-size:12px;font-weight:600;color:var(--accent);cursor:pointer}
+.see-all:hover{text-decoration:underline}
+
+/* ── FEATURED HERO ── */
+.featured-hero{background:var(--primary);border-radius:10px;padding:2rem;margin-bottom:1.5rem;color:#fff;cursor:pointer;position:relative;overflow:hidden}
+.featured-hero::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.featured-img{width:100%;max-height:200px;object-fit:cover;border-radius:7px;margin-bottom:1rem;display:none}
+.featured-tag{display:inline-block;background:rgba(255,255,255,.15);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:.75rem}
+.featured-title{font-size:20px;font-weight:800;line-height:1.35;margin-bottom:.75rem;max-width:520px}
+.featured-meta{font-size:12px;color:rgba(255,255,255,.65);display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.featured-btn{background:#fff;color:var(--primary);font-size:13px;font-weight:700;border:none;padding:9px 20px;border-radius:6px;cursor:pointer;position:relative;z-index:1}
+.deadline-chip{background:rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+
+/* ── CARDS ── */
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;margin-bottom:2rem}
+@media(max-width:640px){.card-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.125rem;cursor:pointer;display:flex;flex-direction:column;gap:.45rem;overflow:hidden}
+.card:hover{border-color:var(--primary);box-shadow:0 2px 12px var(--shadow)}
+.card-img{width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.2rem;display:none}
+.cat-tag{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:3px;display:inline-block;align-self:flex-start;background:var(--primary-light);color:var(--primary)}
+[data-theme="dark"] .cat-tag{background:rgba(37,99,235,.15);color:#93c5fd}
+.card-title{font-size:14px;font-weight:700;line-height:1.4;color:var(--text)}
+.card:hover .card-title{color:var(--accent)}
+.card-excerpt{font-size:12px;color:var(--text3);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.2rem;flex-wrap:wrap;gap:.3rem}
+.card-date{font-size:11px;color:var(--text3)}
+.dl-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;background:var(--primary-light);color:var(--primary)}
+.dl-badge.urgent{background:#fef2f2;color:#b91c1c}
+[data-theme="dark"] .dl-badge{background:rgba(37,99,235,.15);color:#93c5fd}
+[data-theme="dark"] .dl-badge.urgent{background:rgba(185,28,28,.2);color:#fca5a5}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:1.25rem}
+.sb-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.sb-head{background:var(--primary);color:#fff;font-size:13px;font-weight:700;padding:.7rem 1rem}
+.sb-list{list-style:none}
+.sb-item{border-bottom:1px solid var(--border);padding:.7rem 1rem;cursor:pointer}
+.sb-item:last-child{border-bottom:none}
+.sb-item:hover{background:var(--surface2)}
+.sb-item:hover .sb-item-title{color:var(--accent)}
+.sb-item-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:3px}
+.sb-item-title{font-size:13px;font-weight:600;line-height:1.3;color:var(--text)}
+.sb-item-meta{font-size:11px;color:var(--text3);margin-top:2px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.75rem}
+.cat-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:.625rem .4rem;cursor:pointer;font-family:var(--font)}
+.cat-btn:hover{border-color:var(--primary);background:var(--primary-light)}
+.cat-btn .cb-icon{font-size:20px}
+.cat-btn .cb-label{font-size:11px;font-weight:700;color:var(--text2)}
+.cat-btn .cb-num{font-size:10px;color:var(--text3)}
+.nl-body{padding:1rem}
+.nl-inp{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:8px 11px;font-family:var(--font);font-size:13px;outline:none;margin-bottom:.5rem;background:var(--surface2);color:var(--text)}
+.nl-inp:focus{border-color:var(--accent)}
+.nl-btn{width:100%;background:var(--primary);color:#fff;font-family:var(--font);font-size:13px;font-weight:700;border:none;padding:9px;border-radius:6px;cursor:pointer}
+.nl-btn:hover{background:var(--primary-mid)}
+.nl-note{font-size:11px;color:var(--text3);margin-top:.5rem;text-align:center}
+
+/* ── POST VIEW ── */
+.post-wrap{max-width:1200px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:1fr 290px;gap:1.5rem}
+.post-body{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:2rem}
+.back-btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--accent);cursor:pointer;margin-bottom:1.5rem;font-weight:600;background:none;border:none}
+.back-btn:hover{text-decoration:underline}
+.post-hero-img{width:100%;max-height:340px;object-fit:cover;border-radius:7px;margin-bottom:1.5rem;display:none}
+.post-cat-pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:.75rem;background:var(--primary-light);color:var(--primary)}
+[data-theme="dark"] .post-cat-pill{background:rgba(37,99,235,.15);color:#93c5fd}
+.post-title{font-size:24px;font-weight:800;line-height:1.3;margin-bottom:1rem;color:var(--text)}
+.post-meta-bar{display:flex;flex-wrap:wrap;gap:1rem;font-size:12px;color:var(--text3);padding:.7rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.post-meta-bar strong{color:var(--text2)}
+.dl-alert{background:var(--primary-light);border:1px solid var(--accent-light);border-radius:7px;padding:.75rem 1rem;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+[data-theme="dark"] .dl-alert{background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.3)}
+.post-content{font-size:15px;line-height:1.9;color:var(--text2)}
+.post-content p{margin-bottom:1rem}
+.post-content img{max-width:100%;border-radius:7px;margin:1rem 0}
+.share-bar{display:flex;gap:.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.share-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;padding:7px 13px;border-radius:6px;cursor:pointer}
+.share-btn:hover{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
+
+/* ── ADMIN LOGIN ── */
+.admin-gate{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2.5rem;width:100%;max-width:400px;box-shadow:0 8px 28px var(--shadow)}
+.f-label{font-size:12px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px}
+.f-input{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:10px 13px;font-family:var(--font);font-size:14px;outline:none;margin-bottom:1rem;background:var(--surface2);color:var(--text)}
+.f-input:focus{border-color:var(--accent)}
+select.f-input{cursor:pointer}
+textarea.f-input{resize:vertical;line-height:1.7}
+.f-err{background:#fef2f2;color:#b91c1c;font-size:13px;padding:.6rem 1rem;border-radius:6px;margin-bottom:1rem;display:none}
+.f-err.show{display:block}
+.f-hint{font-size:11px;color:var(--text3);background:var(--surface2);padding:.6rem .75rem;border-radius:6px;margin-bottom:1.25rem;border:1px solid var(--border)}
+.login-btn{width:100%;background:var(--primary);color:#fff;font-size:14px;font-weight:700;border:none;padding:12px;border-radius:6px;cursor:pointer}
+.login-btn:hover{background:var(--primary-mid)}
+
+/* ── ADMIN SHELL ── */
+.admin-shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 112px)}
+.adm-sidebar{background:var(--primary);color:rgba(255,255,255,.65);padding:1.25rem 0;display:flex;flex-direction:column}
+.adm-logo{font-size:18px;font-weight:800;color:#fff;padding:0 1.25rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:.75rem;font-family:var(--serif)}
+.adm-section{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);padding:.6rem 1.25rem;margin-top:.5rem}
+.adm-link{display:flex;align-items:center;gap:8px;padding:9px 1.25rem;font-size:13px;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;border:none;background:none;width:100%;text-align:left;border-left:3px solid transparent}
+.adm-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.adm-link.active{background:rgba(255,255,255,.1);color:#fff;border-left-color:#fff}
+.adm-badge{margin-left:auto;background:rgba(255,255,255,.2);color:#fff;font-size:10px;padding:1px 7px;border-radius:20px}
+.adm-bottom{margin-top:auto;padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.5)}
+.adm-bottom strong{color:#fff;display:block;font-size:13px;margin-bottom:2px}
+.adm-main{background:var(--bg);padding:2rem;overflow-y:auto}
+.adm-panel{display:none}.adm-panel.active{display:block}
+.adm-page-title{font-size:20px;font-weight:800;color:var(--text);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;border-top:3px solid var(--primary)}
+.metric-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:.5rem}
+.metric-val{font-size:28px;font-weight:800;color:var(--text);line-height:1}
+.metric-change{font-size:12px;color:var(--text3);margin-top:.35rem}
+.metric-change.up{color:#15803d}
+.tbl-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
+.tbl-top{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1.25rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.5rem}
+.tbl-title{font-size:14px;font-weight:700;color:var(--text)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);padding:.7rem 1.25rem;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)}
+td{padding:.8rem 1.25rem;font-size:13px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+.t-cat{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:var(--primary-light);color:var(--primary)}
+[data-theme="dark"] .t-cat{background:rgba(37,99,235,.15);color:#93c5fd}
+.t-status{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+[data-theme="dark"] .t-status{background:rgba(21,128,61,.15);color:#86efac;border-color:rgba(21,128,61,.3)}
+.t-btn{font-size:11px;font-weight:600;padding:4px 10px;border-radius:5px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--text2);margin-right:3px;font-family:var(--font)}
+.t-btn:hover{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
+.t-btn.del:hover{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.ok-msg{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:7px;padding:.75rem 1rem;font-size:13px;font-weight:600;display:none;align-items:center;gap:8px;margin-top:1rem}
+.ok-msg.show{display:flex}
+.upd-msg{background:var(--primary-light);border:1px solid var(--accent-light);color:var(--accent);border-radius:7px;padding:.75rem 1rem;font-size:13px;font-weight:600;display:none;align-items:center;gap:8px;margin-top:1rem}
+.upd-msg.show{display:flex}
+
+/* Primary action button */
+.pri-btn{background:var(--primary);color:#fff;font-size:13px;font-weight:700;border:none;padding:9px 18px;border-radius:6px;cursor:pointer}
+.pri-btn:hover{background:var(--primary-mid)}
+.pri-btn.update-mode{background:var(--accent)}
+.pri-btn.update-mode:hover{background:#1d4ed8}
+.sec-btn{background:none;color:var(--text2);font-size:13px;font-weight:600;border:1.5px solid var(--border);padding:8px 16px;border-radius:6px;cursor:pointer}
+.sec-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Edit banner */
+.edit-banner{background:var(--primary-light);border:1px solid var(--accent-light);border-radius:7px;padding:.75rem 1rem;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:1rem;display:none;align-items:center;justify-content:space-between;gap:1rem}
+.edit-banner.show{display:flex}
+
+/* ── RICH EDITOR ── */
+.editor-wrap{border:1.5px solid var(--border);border-radius:7px;overflow:hidden;background:var(--surface)}
+.editor-wrap:focus-within{border-color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:2px;padding:7px 10px;border-bottom:1px solid var(--border);background:var(--surface2);align-items:center}
+.tb{background:none;border:1px solid transparent;color:var(--text2);font-size:12px;font-weight:600;padding:3px 7px;border-radius:4px;cursor:pointer;line-height:1.3}
+.tb:hover{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
+.tb-sep{width:1px;height:18px;background:var(--border);margin:0 3px;flex-shrink:0}
+.color-wrap{position:relative;display:inline-block}
+.color-swatch-btn{width:20px;height:20px;border-radius:3px;border:2px solid var(--border);cursor:pointer;padding:0;display:block}
+.color-swatch-btn:hover{border-color:var(--primary)}
+.color-dd{display:none;position:absolute;top:26px;left:0;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:9px;box-shadow:0 4px 18px var(--shadow);z-index:300;width:186px}
+.color-dd.open{display:block}
+.c-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-bottom:7px}
+.c-sw{width:19px;height:19px;border-radius:3px;border:1.5px solid transparent;cursor:pointer}
+.c-sw:hover{border-color:var(--text);transform:scale(1.1)}
+.c-row{display:flex;gap:5px}
+.c-inp{flex:1;border:1.5px solid var(--border);border-radius:4px;padding:4px 7px;font-size:12px;font-family:var(--font);outline:none;background:var(--surface2);color:var(--text)}
+.c-apply{background:var(--primary);color:#fff;border:none;border-radius:4px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.editor-body{min-height:220px;padding:1rem 1.25rem;outline:none;font-family:var(--font);font-size:15px;line-height:1.8;color:var(--text);background:var(--surface)}
+.editor-body:empty::before{content:attr(data-placeholder);color:var(--text3);pointer-events:none}
+.editor-foot{display:flex;justify-content:space-between;padding:5px 12px;border-top:1px solid var(--border);background:var(--surface2);font-size:11px;color:var(--text3)}
+
+/* Image upload */
+.img-zone{border:2px dashed var(--border);border-radius:7px;padding:1.25rem;text-align:center;cursor:pointer;background:var(--surface2)}
+.img-zone:hover,.img-zone.over{border-color:var(--accent);background:var(--primary-light)}
+.img-zone p{font-size:12px;color:var(--text3);margin-top:.4rem}
+.img-prev{max-width:100%;max-height:160px;border-radius:6px;margin-top:.75rem;display:none}
+.rm-img{background:#fef2f2;color:#b91c1c;border:none;border-radius:4px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;margin-top:.5rem;display:none}
+
+/* Post form */
+.pf-grid{display:grid;grid-template-columns:1fr 280px;gap:1.5rem}
+.fc{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1rem}
+.fc-head{padding:.8rem 1.25rem;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:var(--text)}
+.fc-body{padding:1.25rem;display:flex;flex-direction:column;gap:.875rem}
+.pub-btn{width:100%;background:var(--primary);color:#fff;font-size:14px;font-weight:700;border:none;padding:11px;border-radius:6px;cursor:pointer}
+.pub-btn:hover{background:var(--primary-mid)}
+.pub-btn.upd{background:var(--accent)}
+.pub-btn.upd:hover{background:#1d4ed8}
+.draft-btn{width:100%;background:none;color:var(--text2);font-size:13px;font-weight:600;border:1.5px solid var(--border);padding:9px;border-radius:6px;cursor:pointer}
+.draft-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── CATEGORIES ADMIN ── */
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.cat-admin-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.cat-admin-name{font-size:14px;font-weight:700;color:var(--text)}
+.cat-admin-meta{font-size:12px;color:var(--text3);margin-top:2px}
+.cat-admin-icon{font-size:20px}
+.new-cat-form{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;display:flex;gap:.75rem;align-items:flex-end;flex-wrap:wrap;margin-bottom:1.5rem}
+.new-cat-form>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:160px}
+
+/* ── FOOTER ── */
+footer{background:var(--primary);color:rgba(255,255,255,.55);margin-top:3rem}
+.foot-inner{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+.foot-brand-name{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff;margin-bottom:3px}
+.foot-slogan{font-family:var(--serif);font-style:italic;font-size:11px;color:rgba(255,255,255,.4);margin-bottom:.75rem;letter-spacing:.3px}
+.foot-tagline{font-size:13px;line-height:1.7;margin-bottom:1rem}
+.foot-copy{font-size:11px;color:rgba(255,255,255,.3)}
+.foot-col-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:.875rem}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.foot-links a{font-size:13px;color:rgba(255,255,255,.5);cursor:pointer}
+.foot-links a:hover{color:#fff}
+.foot-bottom{background:rgba(0,0,0,.2);text-align:center;font-size:12px;color:rgba(255,255,255,.3);padding:.875rem}
+
+/* Pages */
+.page{display:none}.page.active{display:block}
+
+/* Analytics chart bar */
+.bar-wrap{display:flex;flex-direction:column;gap:8px;padding:0 1.25rem 1.25rem}
+.bar-row{display:grid;grid-template-columns:120px 1fr 50px;align-items:center;gap:.75rem;font-size:12px}
+.bar-label{color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{background:var(--surface2);border-radius:20px;height:10px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{background:var(--primary);height:100%;border-radius:20px}
+.bar-num{color:var(--text3);text-align:right}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-inner" id="ticker-inner"></div></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap" onclick="goHome()">
+      <div class="logo-row">
+        <svg width="36" height="22" viewBox="0 0 198 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="8" width="90" height="54" rx="27" fill="none" stroke="#1e3a5f" stroke-width="14"/>
+          <rect x="18" y="22" width="62" height="26" rx="13" fill="var(--logo-ring-fill,white)"/>
+          <rect x="104" y="8" width="90" height="54" rx="27" fill="none" stroke="#2563eb" stroke-width="14"/>
+          <rect x="118" y="22" width="62" height="26" rx="13" fill="var(--logo-ring-fill,white)"/>
+        </svg>
+        <span class="logo-text">Career<span style="color:var(--accent)">Link</span></span>
+      </div>
+      <div class="logo-slogan">Bridging you to success</div>
+    </div>
+    <div class="header-search">
+      <input type="text" id="search-q" placeholder="Search jobs, tenders, scholarships…" onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <div class="header-actions">
+      <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+      <button class="admin-btn" onclick="showPage('admin-login')">Admin</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner" id="main-nav">
+    <div class="nav-link active" id="nl-home" onclick="goHome()">🏠 Home</div>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="home" class="page active">
+  <div class="layout">
+    <main>
+      <div class="featured-hero" id="featured-hero" onclick="openPost(0)">
+        <img class="featured-img" id="fh-img" src="" alt="">
+        <div class="featured-tag" id="fh-tag">Featured</div>
+        <div class="featured-title" id="fh-title"></div>
+        <div class="featured-meta" id="fh-meta"></div>
+        <button class="featured-btn">Read More →</button>
+      </div>
+      <div id="home-sections"></div>
+    </main>
+    <aside class="sidebar" id="sidebar"></aside>
+  </div>
+</div>
+
+<!-- ═══ CATEGORY PAGE ═══ -->
+<div id="cat-page" class="page">
+  <div class="layout">
+    <main>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem">
+        <h1 style="font-size:20px;font-weight:800;color:var(--text)" id="cat-title"></h1>
+        <button class="sec-btn" onclick="goHome()">← Back Home</button>
+      </div>
+      <div id="cat-grid"></div>
+    </main>
+    <aside class="sidebar" id="sidebar2"></aside>
+  </div>
+</div>
+
+<!-- ═══ POST VIEW ═══ -->
+<div id="post-page" class="page">
+  <div class="post-wrap">
+    <article class="post-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem">
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        <button id="edit-post-btn" onclick="editCurrentPost()" style="display:none;background:var(--primary-light);border:1.5px solid var(--accent-light);color:var(--accent);font-size:12px;font-weight:700;padding:6px 13px;border-radius:6px;cursor:pointer">✏️ Edit Post</button>
+      </div>
+      <img class="post-hero-img" id="pp-img" src="" alt="">
+      <div class="post-cat-pill" id="pp-cat"></div>
+      <h1 class="post-title" id="pp-title"></h1>
+      <div class="post-meta-bar" id="pp-meta"></div>
+      <div class="dl-alert" id="pp-dl" style="display:none">⏰ <span id="pp-dl-text"></span></div>
+      <div class="post-content" id="pp-body"></div>
+      <div class="share-bar">
+        <button class="share-btn" onclick="navigator.clipboard.writeText(location.href);alert('Link copied!')">📋 Copy Link</button>
+        <button class="share-btn">Twitter / X</button>
+        <button class="share-btn">LinkedIn</button>
+        <button class="share-btn">WhatsApp</button>
+      </div>
+    </article>
+    <aside class="sidebar"><div id="sidebar3"></div></aside>
+  </div>
+</div>
+
+<!-- ═══ ADMIN LOGIN ═══ -->
+<div id="admin-login" class="page">
+  <div class="admin-gate">
+    <div class="login-card">
+      <div style="font-family:var(--serif);font-size:26px;font-weight:700;color:var(--primary);margin-bottom:.2rem">CareerLink</div>
+      <div style="font-size:13px;color:var(--text3);margin-bottom:2rem">Admin — sign in to continue</div>
+      <div class="f-err" id="login-err">Incorrect email or password.</div>
+      <label class="f-label">Email</label>
+      <input class="f-input" id="l-email" type="email" placeholder="admin@careerlink.rw">
+      <label class="f-label">Password</label>
+      <input class="f-input" id="l-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      <div class="f-hint">Demo: admin@careerlink.rw / admin123</div>
+      <button class="login-btn" onclick="doLogin()">Sign In →</button>
+      <div style="text-align:center;margin-top:1rem">
+        <button onclick="goHome()" style="background:none;border:none;font-size:12px;color:var(--text3);cursor:pointer">← Return to site</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN DASHBOARD ═══ -->
+<div id="admin-dashboard" class="page">
+  <div class="admin-shell">
+    <aside class="adm-sidebar">
+      <div class="adm-logo">CareerLink</div>
+      <div class="adm-section">Overview</div>
+      <button class="adm-link active" onclick="showPanel('p-dash',this)">📊 Dashboard</button>
+      <button class="adm-link" onclick="showPanel('p-analytics',this)">📈 Analytics</button>
+      <div class="adm-section">Content</div>
+      <button class="adm-link" onclick="showPanel('p-posts',this)">📄 All Posts <span class="adm-badge" id="sb-count">0</span></button>
+      <button class="adm-link" onclick="showPanel('p-new',this);resetForm()">✏️ New Post</button>
+      <div class="adm-section">Settings</div>
+      <button class="adm-link" onclick="showPanel('p-cats',this)">🗂 Categories</button>
+      <button class="adm-link" onclick="showPanel('p-settings',this)">⚙️ Settings</button>
+      <div class="adm-bottom">
+        <strong>Admin User</strong>
+        admin@careerlink.rw
+        <br><button onclick="goHome()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:12px;cursor:pointer;margin-top:.5rem;padding:0">← View Site</button>
+      </div>
+    </aside>
+    <main class="adm-main">
+
+      <!-- DASHBOARD -->
+      <div id="p-dash" class="adm-panel active">
+        <div class="adm-page-title">Dashboard <button class="pri-btn" onclick="showPanel('p-new',null);resetForm()">+ New Post</button></div>
+        <div class="metrics-row">
+          <div class="metric-card"><div class="metric-label">Total Posts</div><div class="metric-val" id="m-total">0</div><div class="metric-change up" id="m-total-ch"></div></div>
+          <div class="metric-card"><div class="metric-label">This Month</div><div class="metric-val" id="m-month">0</div><div class="metric-change" id="m-month-ch"></div></div>
+          <div class="metric-card"><div class="metric-label">Total Views</div><div class="metric-val" id="m-views">0</div><div class="metric-change up" id="m-views-ch"></div></div>
+          <div class="metric-card"><div class="metric-label">Subscribers</div><div class="metric-val" id="m-subs">0</div><div class="metric-change" id="m-subs-ch"></div></div>
+        </div>
+        <div class="tbl-card">
+          <div class="tbl-top"><span class="tbl-title">Recent Posts</span><span class="see-all" onclick="showPanel('p-posts',null)">View all →</span></div>
+          <table><thead><tr><th>Title</th><th>Category</th><th>Views</th><th>Date</th></tr></thead>
+          <tbody id="dash-recent"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div id="p-analytics" class="adm-panel">
+        <div class="adm-page-title">Analytics</div>
+        <div class="metrics-row">
+          <div class="metric-card"><div class="metric-label">Page Views</div><div class="metric-val" id="an-views">0</div><div class="metric-change" id="an-views-ch">No data yet</div></div>
+          <div class="metric-card"><div class="metric-label">Unique Visitors</div><div class="metric-val" id="an-visitors">0</div><div class="metric-change" id="an-visitors-ch">No data yet</div></div>
+          <div class="metric-card"><div class="metric-label">Avg. Time on Page</div><div class="metric-val" id="an-time">0s</div><div class="metric-change" id="an-time-ch">No data yet</div></div>
+          <div class="metric-card"><div class="metric-label">Bounce Rate</div><div class="metric-val" id="an-bounce">—</div><div class="metric-change" id="an-bounce-ch">No data yet</div></div>
+        </div>
+        <div class="tbl-card">
+          <div class="tbl-top"><span class="tbl-title">Top Posts by Views</span></div>
+          <div class="bar-wrap" id="analytics-bars"></div>
+        </div>
+        <div style="font-size:12px;color:var(--text3);padding:.5rem 1.25rem 1.25rem;font-style:italic">Analytics update in real time as visitors interact with the site.</div>
+      </div>
+
+      <!-- ALL POSTS -->
+      <div id="p-posts" class="adm-panel">
+        <div class="adm-page-title">All Posts <button class="pri-btn" onclick="showPanel('p-new',null);resetForm()">+ New Post</button></div>
+        <div class="tbl-card">
+          <div class="tbl-top">
+            <span class="tbl-title">Content Library</span>
+            <select class="f-input" id="filter-cat-sel" style="width:160px;margin:0;padding:7px 10px;font-size:12px" onchange="filterAdminTable(this.value)">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="all-posts-tbl"></tbody></table>
+        </div>
+      </div>
+
+      <!-- NEW / EDIT POST -->
+      <div id="p-new" class="adm-panel">
+        <div class="edit-banner" id="edit-banner">
+          <span>✏️ Editing: <strong id="edit-banner-label"></strong></span>
+          <button class="sec-btn" onclick="resetForm()" style="padding:4px 12px;font-size:12px">Cancel</button>
+        </div>
+        <div class="adm-page-title" id="form-title-label">New Post</div>
+        <div style="margin-bottom:1rem">
+          <input class="f-input" id="np-title" type="text" placeholder="Headline / title…" style="font-size:17px;font-weight:700;padding:13px 15px;margin:0">
+        </div>
+        <div class="pf-grid">
+          <div>
+            <!-- Image -->
+            <div class="fc">
+              <div class="fc-head">Featured Image</div>
+              <div class="fc-body" style="padding:.875rem">
+                <div class="img-zone" id="img-zone" onclick="document.getElementById('img-file').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="handleDrop(event)">
+                  <div style="font-size:26px">🖼️</div>
+                  <p id="img-zone-txt">Click to upload or drag & drop (PNG, JPG, WebP — max 5MB)</p>
+                  <input type="file" id="img-file" accept="image/*" style="display:none" onchange="handleImgUpload(event)">
+                  <img class="img-prev" id="img-prev" src="" alt="">
+                </div>
+                <button class="rm-img" id="rm-img" onclick="removeImg()">✕ Remove image</button>
+              </div>
+            </div>
+            <!-- Editor -->
+            <div class="fc">
+              <div class="fc-head">Content</div>
+              <div style="padding:0">
+                <div class="toolbar" id="toolbar">
+                  <button class="tb" onclick="fmt('bold')"><b>B</b></button>
+                  <button class="tb" onclick="fmt('italic')"><i>I</i></button>
+                  <button class="tb" onclick="fmt('underline')"><u>U</u></button>
+                  <button class="tb" onclick="fmt('strikeThrough')"><s>S</s></button>
+                  <div class="tb-sep"></div>
+                  <button class="tb" onclick="fmtBlock('h2')">H2</button>
+                  <button class="tb" onclick="fmtBlock('h3')">H3</button>
+                  <button class="tb" onclick="fmtBlock('p')">¶</button>
+                  <div class="tb-sep"></div>
+                  <button class="tb" onclick="fmt('insertUnorderedList')">• List</button>
+                  <button class="tb" onclick="fmt('insertOrderedList')">1. List</button>
+                  <button class="tb" onclick="fmt('formatBlock','blockquote')">❝</button>
+                  <div class="tb-sep"></div>
+                  <button class="tb" onclick="fmt('justifyLeft')">L</button>
+                  <button class="tb" onclick="fmt('justifyCenter')">C</button>
+                  <button class="tb" onclick="fmt('justifyRight')">R</button>
+                  <div class="tb-sep"></div>
+                  <!-- Text color -->
+                  <div class="color-wrap">
+                    <button class="color-swatch-btn" id="tc-btn" style="background:var(--text)" onclick="toggleDD('tc-dd')" title="Text color"></button>
+                    <div class="color-dd" id="tc-dd">
+                      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:5px">Text color</div>
+                      <div class="c-grid" id="tc-swatches"></div>
+                      <div class="c-row">
+                        <input class="c-inp" type="color" id="tc-custom" value="#0f172a">
+                        <button class="c-apply" onclick="applyTC()">Apply</button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Highlight -->
+                  <div class="color-wrap" style="margin-left:3px">
+                    <button class="color-swatch-btn" id="hc-btn" style="background:linear-gradient(135deg,#fff 50%,#fef08a 50%)" onclick="toggleDD('hc-dd')" title="Highlight"></button>
+                    <div class="color-dd" id="hc-dd">
+                      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:5px">Highlight</div>
+                      <div class="c-grid" id="hc-swatches"></div>
+                      <div class="c-row">
+                        <input class="c-inp" type="color" id="hc-custom" value="#fef08a">
+                        <button class="c-apply" onclick="applyHC()">Apply</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tb-sep"></div>
+                  <button class="tb" onclick="insertLink()">🔗</button>
+                  <button class="tb" onclick="fmt('removeFormat')">✕ fmt</button>
+                </div>
+                <div class="editor-body" id="np-body" contenteditable="true" data-placeholder="Write the full post content here…" oninput="updateWC()"></div>
+                <div class="editor-foot"><span id="wc-display">0 words · 0 min read</span><span>Rich text editor</span></div>
+              </div>
+            </div>
+            <!-- Excerpt -->
+            <div class="fc">
+              <div class="fc-head">Excerpt / Summary</div>
+              <div class="fc-body">
+                <textarea class="f-input" id="np-excerpt" placeholder="Short summary for the homepage card…" style="margin:0;min-height:70px"></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- Right sidebar -->
+          <div>
+            <div class="fc">
+              <div class="fc-head">Publish</div>
+              <div class="fc-body">
+                <button class="pub-btn" id="pub-btn" onclick="publishPost()">Publish Now ✓</button>
+                <button class="draft-btn" onclick="alert('Saved as draft.')">Save Draft</button>
+              </div>
+            </div>
+            <div class="fc">
+              <div class="fc-head">Post Details</div>
+              <div class="fc-body">
+                <div>
+                  <label class="f-label">Category</label>
+                  <select class="f-input" id="np-cat" style="margin:0"></select>
+                </div>
+                <div>
+                  <label class="f-label">Author / Organisation</label>
+                  <input class="f-input" id="np-author" type="text" placeholder="e.g. MTN Rwanda" style="margin:0">
+                </div>
+                <div>
+                  <label class="f-label">Deadline (if applicable)</label>
+                  <input class="f-input" id="np-deadline" type="date" style="margin:0">
+                </div>
+                <div>
+                  <label class="f-label">Location</label>
+                  <input class="f-input" id="np-location" type="text" placeholder="e.g. Kigali, Rwanda" style="margin:0">
+                </div>
+              </div>
+            </div>
+            <div class="fc">
+              <div class="fc-head">SEO</div>
+              <div class="fc-body">
+                <div><label class="f-label">Tags</label><input class="f-input" type="text" placeholder="rwanda, jobs, tech" style="margin:0"></div>
+                <div><label class="f-label">Meta Description</label><textarea class="f-input" placeholder="SEO description…" style="margin:0;min-height:55px"></textarea></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ok-msg" id="pub-ok">✓ Post published and live on the site.</div>
+        <div class="upd-msg" id="upd-ok">✓ Post updated successfully.</div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div id="p-cats" class="adm-panel">
+        <div class="adm-page-title">Categories</div>
+        <!-- Add new category form -->
+        <div class="new-cat-form">
+          <div>
+            <label class="f-label">Category Name</label>
+            <input class="f-input" id="new-cat-name" type="text" placeholder="e.g. Internships" style="margin:0">
+          </div>
+          <div>
+            <label class="f-label">Icon (emoji)</label>
+            <input class="f-input" id="new-cat-icon" type="text" placeholder="🎯" style="margin:0;width:80px">
+          </div>
+          <div style="flex:0">
+            <label class="f-label" style="visibility:hidden">Add</label>
+            <button class="pri-btn" onclick="addCategory()" style="white-space:nowrap">+ Add Category</button>
+          </div>
+        </div>
+        <div class="cats-grid" id="cats-grid"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="p-settings" class="adm-panel">
+        <div class="adm-page-title">Settings</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="fc">
+            <div class="fc-head">Site Settings</div>
+            <div class="fc-body">
+              <div><label class="f-label">Site Name</label><input class="f-input" value="CareerLink" style="margin:0"></div>
+              <div><label class="f-label">Tagline</label><input class="f-input" value="Jobs | Tenders | Scholarships" style="margin:0"></div>
+              <div><label class="f-label">Admin Email</label><input class="f-input" value="admin@careerlink.rw" style="margin:0"></div>
+              <button class="pub-btn" onclick="alert('Settings saved.')">Save Settings</button>
+            </div>
+          </div>
+          <div class="fc">
+            <div class="fc-head">Admin Account</div>
+            <div class="fc-body">
+              <div><label class="f-label">Display Name</label><input class="f-input" value="Admin User" style="margin:0"></div>
+              <div><label class="f-label">New Password</label><input class="f-input" type="password" placeholder="••••••••" style="margin:0"></div>
+              <button class="pub-btn" onclick="alert('Account updated.')">Update Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+        <svg width="32" height="20" viewBox="0 0 198 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="8" width="90" height="54" rx="27" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="14"/>
+          <rect x="18" y="22" width="62" height="26" rx="13" fill="#1e3a5f"/>
+          <rect x="104" y="8" width="90" height="54" rx="27" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="14"/>
+          <rect x="118" y="22" width="62" height="26" rx="13" fill="#1e3a5f"/>
+        </svg>
+        <span class="foot-brand-name">CareerLink</span>
+      </div>
+      <div class="foot-slogan">Bridging you to success</div>
+      <div class="foot-tagline">Rwanda's premier platform for jobs, tenders, scholarships, fellowships, and more.</div>
+      <div class="foot-copy">© 2026 CareerLink · Made with care in Kigali, Rwanda</div>
+    </div>
+    <div>
+      <div class="foot-col-title">Browse</div>
+      <ul class="foot-links" id="footer-links"></ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Company</div>
+      <ul class="foot-links">
+        <li><a href="#">About Us</a></li>
+        <li><a onclick="showPage('admin-login')">Post a Listing</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a onclick="showPage('admin-login')">Admin Login</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Connect</div>
+      <ul class="foot-links">
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">Privacy Policy · Terms of Service · RSS Feed</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+let CATEGORIES = [
+  {id:'jobs',      name:'Jobs',          icon:'💼'},
+  {id:'tenders',   name:'Tenders',       icon:'📋'},
+  {id:'scholarships',name:'Scholarships',icon:'🎓'},
+  {id:'fellowships',name:'Fellowships',  icon:'🌍'},
+  {id:'news',      name:'News',          icon:'📰'},
+  {id:'announcements',name:'Announcements',icon:'📢'}
+];
+
+let POSTS = [
+  {id:0,cat:'Scholarships',title:'2026 University of Rwanda Excellence Scholarship — Full Funding Available',excerpt:'The University of Rwanda is offering fully-funded scholarships for outstanding Rwandan students pursuing postgraduate studies.',body:'<p>The University of Rwanda is pleased to announce the opening of applications for the 2026 Excellence Scholarship programme.</p><p>This fully-funded award covers tuition fees, accommodation, a monthly living stipend, and return travel expenses for students admitted to approved postgraduate programmes.</p><p><strong>Eligibility:</strong> Rwandan nationals, aged under 35, holding a first-class undergraduate degree from a recognised institution.</p><p><strong>How to Apply:</strong> Submit your application through the University of Rwanda online portal before the deadline.</p>',author:'University of Rwanda',date:'2026-06-06',deadline:'2026-06-30',location:'Kigali, Rwanda',views:0,status:'published',image:null},
+  {id:1,cat:'Jobs',title:'Senior Software Engineer at Andela Rwanda',excerpt:'Andela is looking for a senior full-stack engineer to join their Kigali hub. Remote-friendly with competitive salary.',body:'<p>Andela Rwanda is hiring a Senior Software Engineer to join their growing Kigali hub.</p><p>You will work on large-scale distributed systems, mentor junior engineers, and collaborate with international teams.</p><p><strong>Requirements:</strong> 5+ years of experience, Node.js or Python, cloud infrastructure experience.</p><p><strong>Salary:</strong> RWF 2.5M–4M/month + benefits.</p>',author:'Andela Rwanda',date:'2026-06-07',deadline:'2026-07-15',location:'Kigali, Rwanda',views:0,status:'published',image:null},
+  {id:2,cat:'Tenders',title:'RFP: ICT Infrastructure Upgrade at Rwanda Revenue Authority',excerpt:'RRA invites qualified ICT firms to submit proposals for the upgrade of its core network infrastructure across all regional offices.',body:'<p>The Rwanda Revenue Authority (RRA) invites sealed bids from qualified ICT companies for the supply, installation, and commissioning of network infrastructure equipment.</p><p><strong>Scope:</strong> Core network switches, structured cabling across 12 regional offices, firewall deployment, and a 12-month maintenance contract.</p><p><strong>Deadline:</strong> 20 June 2026 at 10:00 AM.</p>',author:'Rwanda Revenue Authority',date:'2026-06-05',deadline:'2026-06-20',location:'Kigali, Rwanda',views:0,status:'published',image:null},
+  {id:3,cat:'Fellowships',title:'beVisioneers: Mercedes-Benz Fellowship 2026–2027 (Fully Funded)',excerpt:'The beVisioneers fellowship supports young innovators working on sustainability projects with full funding and mentorship.',body:'<p>The beVisioneers Fellowship, backed by the Mercedes-Benz Group, is open to young changemakers aged 18–35 working on impactful sustainability solutions.</p><p><strong>Benefits:</strong> Full project funding, global community access, mentorship, and training workshops.</p><p><strong>Deadline:</strong> 12 August 2026. Apply at bevisioneers.world.</p>',author:'Mercedes-Benz Group',date:'2026-06-04',deadline:'2026-08-12',location:'International (Remote)',views:0,status:'published',image:null},
+  {id:4,cat:'Jobs',title:'Product Manager at BK TecHouse',excerpt:"Bank of Kigali's tech subsidiary is hiring a PM to lead their mobile banking product roadmap.",body:'<p>BK TecHouse is seeking a Product Manager to own the roadmap for their mobile banking platform used by over 1.2 million Rwandans.</p><p><strong>Requirements:</strong> 3+ years of product management, fintech experience, strong analytical skills.</p><p>Apply: careers@bktechouse.com</p>',author:'BK TecHouse',date:'2026-06-05',deadline:'2026-06-30',location:'Kigali, Rwanda',views:0,status:'published',image:null},
+  {id:5,cat:'News',title:'MTN Rwanda Announces Major Hiring Drive: 50+ Roles Open',excerpt:"Rwanda's largest telecom is expanding rapidly, opening roles across engineering, marketing, and operations.",body:'<p>MTN Rwanda announced a major hiring push, with over 50 open positions across its Kigali headquarters and regional offices.</p><p>Revenue from Mobile Money grew 34% year-on-year, driving the expansion.</p>',author:'CareerLink Desk',date:'2026-06-06',deadline:null,location:'Rwanda',views:0,status:'published',image:null},
+  {id:6,cat:'Announcements',title:'East Africa Investment Forum 2026 — Call for Startup Applications',excerpt:'The annual forum opens applications for startups seeking Series A and growth-stage funding from 40+ investors.',body:'<p>The East Africa Investment Forum 2026 has opened applications for its flagship startup pitch competition.</p><p>Selected teams will present to 40+ investors competing for investment commitments up to USD 5 million.</p><p><strong>Deadline:</strong> July 15 2026. Forum: Kigali, September 12–14.</p>',author:'EAIF Secretariat',date:'2026-06-04',deadline:'2026-07-15',location:'Kigali, Rwanda',views:0,status:'published',image:null},
+  {id:7,cat:'Scholarships',title:'Mastercard Foundation Scholars Program at UCT 2026',excerpt:'Full scholarships for academically talented African students from disadvantaged backgrounds.',body:'<p>The Mastercard Foundation Scholars Program at the University of Cape Town is accepting applications for 2027 entry.</p><p><strong>Benefits:</strong> Full tuition, accommodation, living allowance, mentoring, and career support.</p><p><strong>Deadline:</strong> 1 August 2026.</p>',author:'Mastercard Foundation / UCT',date:'2026-06-03',deadline:'2026-08-01',location:'Cape Town, South Africa',views:0,status:'published',image:null}
+];
+
+// Analytics state — starts at 0, grows as visitors interact
+let ANALYTICS = {pageViews:0, visitors:0, totalTime:0, bounces:0, sessions:0, startTime:Date.now()};
+let currentPostId = null;
+let editingPostId = null;
+let currentImg = null;
+let isLoggedIn = false;
+let sessionStarted = false;
+
+// ═══════════════════════════════════════════
+// ANALYTICS ENGINE — realistic, starts at 0
+// ═══════════════════════════════════════════
+function startSession(){
+  if(sessionStarted) return;
+  sessionStarted = true;
+  ANALYTICS.visitors++;
+  ANALYTICS.sessions++;
+  refreshAnalyticsDisplay();
+}
+function recordPageView(){
+  ANALYTICS.pageViews++;
+  refreshAnalyticsDisplay();
+}
+function recordTimeOnPage(seconds){
+  ANALYTICS.totalTime += seconds;
+  refreshAnalyticsDisplay();
+}
+function recordBounce(){
+  ANALYTICS.bounces++;
+  refreshAnalyticsDisplay();
+}
+function refreshAnalyticsDisplay(){
+  if(!document.getElementById('an-views')) return;
+  document.getElementById('an-views').textContent = ANALYTICS.pageViews.toLocaleString();
+  document.getElementById('an-visitors').textContent = ANALYTICS.visitors.toLocaleString();
+  const avgTime = ANALYTICS.sessions > 0 ? Math.round(ANALYTICS.totalTime / ANALYTICS.sessions) : 0;
+  document.getElementById('an-time').textContent = avgTime > 60 ? Math.floor(avgTime/60)+'m '+(avgTime%60)+'s' : avgTime+'s';
+  const br = ANALYTICS.sessions > 0 ? Math.round((ANALYTICS.bounces/ANALYTICS.sessions)*100)+'%' : '—';
+  document.getElementById('an-bounce').textContent = br;
+  // status messages
+  const ch = v => v > 0 ? 'Live · updating in real time' : 'No data yet — visit pages to generate stats';
+  document.getElementById('an-views-ch').textContent = ch(ANALYTICS.pageViews);
+  document.getElementById('an-visitors-ch').textContent = ch(ANALYTICS.visitors);
+  document.getElementById('an-time-ch').textContent = ANALYTICS.sessions>0?'Based on current session':'No data yet';
+  document.getElementById('an-bounce-ch').textContent = ANALYTICS.sessions>0?'Current session data':'No data yet';
+  renderAnalyticsBars();
+}
+function renderAnalyticsBars(){
+  const sorted = [...POSTS].filter(p=>p.views>0).sort((a,b)=>b.views-a.views).slice(0,8);
+  const el = document.getElementById('analytics-bars');
+  if(!el) return;
+  if(!sorted.length){
+    el.innerHTML='<div style="padding:1rem;font-size:13px;color:var(--text3);font-style:italic">No post views recorded yet. Click on posts to generate data.</div>';
+    return;
+  }
+  const max = sorted[0].views;
+  el.innerHTML = sorted.map(p=>`
+    <div class="bar-row">
+      <div class="bar-label" title="${p.title}">${p.title.substring(0,28)}…</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((p.views/max)*100)}%"></div></div>
+      <div class="bar-num">${p.views}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+const fmtDate = d => new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const daysLeft = d => { if(!d) return null; return Math.round((new Date(d)-new Date())/86400000); };
+function dlBadge(d){
+  if(!d) return '';
+  const n=daysLeft(d);
+  if(n<0) return `<span class="dl-badge urgent">Closed</span>`;
+  if(n<=7) return `<span class="dl-badge urgent">⚡ ${n}d left</span>`;
+  if(n<=21) return `<span class="dl-badge">⏳ ${n}d left</span>`;
+  return `<span class="dl-badge">📅 ${fmtDate(d)}</span>`;
+}
+function catName(id){ const c=CATEGORIES.find(x=>x.id===id||x.name===id); return c?c.name:id; }
+function catIcon(id){ const c=CATEGORIES.find(x=>x.id===id||x.name===id); return c?c.icon:'📌'; }
+
+// ═══════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════
+function toggleTheme(){
+  const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', isDark?'light':'dark');
+  document.getElementById('theme-btn').textContent = isDark?'🌙 Dark':'☀️ Light';
+}
+
+// ═══════════════════════════════════════════
+// PAGES
+// ═══════════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  if(id==='home') document.getElementById('nl-home').classList.add('active');
+  window.scrollTo(0,0);
+  recordPageView();
+}
+function goHome(){ showPage('home'); renderHome(); }
+
+// ═══════════════════════════════════════════
+// BUILD NAV from categories
+// ═══════════════════════════════════════════
+function buildNav(){
+  const nav = document.getElementById('main-nav');
+  nav.innerHTML = `<div class="nav-link active" id="nl-home" onclick="goHome()">🏠 Home</div>`;
+  CATEGORIES.forEach(c=>{
+    const count = POSTS.filter(p=>p.cat===c.name).length;
+    const div = document.createElement('div');
+    div.className = 'nav-link';
+    div.id = 'nl-'+c.id;
+    div.onclick = ()=>filterSection(c.name);
+    div.innerHTML = `${c.icon} ${c.name} <span class="nav-cnt">${count}</span>`;
+    nav.appendChild(div);
+  });
+  buildFooterLinks();
+  buildCatDropdown();
+  renderCatsAdmin();
+}
+function buildFooterLinks(){
+  const el = document.getElementById('footer-links');
+  if(!el) return;
+  el.innerHTML = CATEGORIES.map(c=>`<li><a onclick="filterSection('${c.name}')">${c.name}</a></li>`).join('');
+}
+function buildCatDropdown(){
+  const sel = document.getElementById('np-cat');
+  if(!sel) return;
+  sel.innerHTML = CATEGORIES.map(c=>`<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
+  const filterSel = document.getElementById('filter-cat-sel');
+  if(filterSel){
+    filterSel.innerHTML = '<option value="">All categories</option>' + CATEGORIES.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+  }
+}
+function renderCatsAdmin(){
+  const el = document.getElementById('cats-grid');
+  if(!el) return;
+  el.innerHTML = CATEGORIES.map(c=>`
+    <div class="cat-admin-card">
+      <div>
+        <div class="cat-admin-name">${c.icon} ${c.name}</div>
+        <div class="cat-admin-meta">${POSTS.filter(p=>p.cat===c.name).length} posts</div>
+      </div>
+      <div style="display:flex;gap:.4rem">
+        <button class="t-btn del" onclick="deleteCategory('${c.id}')" ${POSTS.filter(p=>p.cat===c.name).length>0?'title="Has posts — delete will orphan them"':''}>Delete</button>
+      </div>
+    </div>`).join('');
+}
+function addCategory(){
+  const name = document.getElementById('new-cat-name').value.trim();
+  const icon = document.getElementById('new-cat-icon').value.trim() || '📌';
+  if(!name){ alert('Please enter a category name.'); return; }
+  if(CATEGORIES.find(c=>c.name.toLowerCase()===name.toLowerCase())){ alert('Category already exists.'); return; }
+  const id = name.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  CATEGORIES.push({id, name, icon});
+  document.getElementById('new-cat-name').value='';
+  document.getElementById('new-cat-icon').value='';
+  buildNav();
+  renderHome();
+  alert(`Category "${name}" added!`);
+}
+function deleteCategory(id){
+  const cat = CATEGORIES.find(c=>c.id===id);
+  if(!cat) return;
+  const hasPosts = POSTS.filter(p=>p.cat===cat.name).length>0;
+  const msg = hasPosts ? `"${cat.name}" has posts. Deleting it will leave those posts without a category. Continue?` : `Delete category "${cat.name}"?`;
+  if(!confirm(msg)) return;
+  CATEGORIES = CATEGORIES.filter(c=>c.id!==id);
+  buildNav(); renderHome(); renderCatsAdmin();
+}
+
+// ═══════════════════════════════════════════
+// HOME RENDER
+// ═══════════════════════════════════════════
+function renderHome(){
+  const f = POSTS[0];
+  const fimg = document.getElementById('fh-img');
+  if(f.image){fimg.src=f.image;fimg.style.display='block';}else{fimg.style.display='none';}
+  document.getElementById('fh-tag').textContent = f.cat;
+  document.getElementById('fh-title').textContent = f.title;
+  document.getElementById('fh-meta').innerHTML = `<span>${f.author}</span><span>${fmtDate(f.date)}</span><span class="deadline-chip">${f.cat}</span>${f.deadline?`<span class="deadline-chip">⏰ ${fmtDate(f.deadline)}</span>`:''}`;
+
+  // section blocks per category
+  const container = document.getElementById('home-sections');
+  container.innerHTML = CATEGORIES.map(cat=>{
+    const posts = POSTS.filter(p=>p.cat===cat.name).slice(0,4);
+    if(!posts.length) return '';
+    return `<div style="margin-bottom:2rem">
+      <div class="sec-head">
+        <div class="sec-label">${cat.icon} ${cat.name}</div>
+        <span class="see-all" onclick="filterSection('${cat.name}')">See all →</span>
+      </div>
+      <div class="card-grid">
+        ${posts.map(p=>`<div class="card" onclick="openPost(${p.id})">
+          ${p.image?`<img class="card-img" src="${p.image}" alt="" style="display:block">`:''}
+          <span class="cat-tag">${p.cat}</span>
+          <div class="card-title">${p.title}</div>
+          <div class="card-excerpt">${p.excerpt}</div>
+          <div class="card-footer"><span class="card-date">📅 ${fmtDate(p.date)}</span>${dlBadge(p.deadline)}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  renderSidebar('sidebar');
+}
+
+// ═══════════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════════
+function renderSidebar(id){
+  const el = document.getElementById(id); if(!el) return;
+  const recent = [...POSTS].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+  const urgent = POSTS.filter(p=>p.deadline&&daysLeft(p.deadline)>=0).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,4);
+  el.innerHTML = `
+    <div class="sb-card">
+      <div class="sb-head">Browse Categories</div>
+      <div class="cat-grid">
+        ${CATEGORIES.map(c=>`<button class="cat-btn" onclick="filterSection('${c.name}')">
+          <span class="cb-icon">${c.icon}</span>
+          <span class="cb-label">${c.name}</span>
+          <span class="cb-num">${POSTS.filter(p=>p.cat===c.name).length} posts</span>
+        </button>`).join('')}
+      </div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-head">⚡ Closing Soon</div>
+      <ul class="sb-list">
+        ${urgent.length ? urgent.map(p=>`<li class="sb-item" onclick="openPost(${p.id})">
+          <div class="sb-item-cat">${p.cat}</div>
+          <div class="sb-item-title">${p.title.substring(0,68)}…</div>
+          <div class="sb-item-meta">⏰ ${fmtDate(p.deadline)}</div>
+        </li>`).join('') : '<li style="padding:.75rem 1rem;font-size:13px;color:var(--text3)">No urgent deadlines.</li>'}
+      </ul>
+    </div>
+    <div class="sb-card">
+      <div class="sb-head">🕐 Latest Posts</div>
+      <ul class="sb-list">
+        ${recent.map(p=>`<li class="sb-item" onclick="openPost(${p.id})">
+          <div class="sb-item-cat">${p.cat}</div>
+          <div class="sb-item-title">${p.title.substring(0,68)}…</div>
+          <div class="sb-item-meta">${fmtDate(p.date)}</div>
+        </li>`).join('')}
+      </ul>
+    </div>
+    <div class="sb-card">
+      <div class="sb-head">📬 Newsletter</div>
+      <div class="nl-body">
+        <p style="font-size:13px;color:var(--text2);margin-bottom:.75rem">Get jobs, tenders & scholarships weekly.</p>
+        <input class="nl-inp" type="text" placeholder="Your name">
+        <input class="nl-inp" type="email" placeholder="Email address">
+        <button class="nl-btn" onclick="alert('Subscribed! Thank you.')">Subscribe Free →</button>
+        <div class="nl-note">No spam. Unsubscribe any time.</div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════
+// FILTER / SEARCH
+// ═══════════════════════════════════════════
+function filterSection(cat){
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const nl=document.getElementById('nl-'+CATEGORIES.find(c=>c.name===cat)?.id);
+  if(nl) nl.classList.add('active');
+  document.getElementById('cat-title').textContent = cat;
+  const posts = POSTS.filter(p=>p.cat===cat);
+  document.getElementById('cat-grid').innerHTML = posts.length ? posts.map(p=>`
+    <div class="card" onclick="openPost(${p.id})" style="margin-bottom:.875rem">
+      ${p.image?`<img class="card-img" src="${p.image}" alt="" style="display:block">`:''}
+      <span class="cat-tag">${p.cat}</span>
+      <div class="card-title" style="font-size:15px">${p.title}</div>
+      <div class="card-excerpt" style="-webkit-line-clamp:3">${p.excerpt}</div>
+      <div class="card-footer"><span class="card-date">📅 ${fmtDate(p.date)} · ${p.author}</span>${dlBadge(p.deadline)}</div>
+    </div>`).join('') : `<div style="padding:2rem;color:var(--text3)">No posts in this category yet.</div>`;
+  renderSidebar('sidebar2');
+  showPage('cat-page');
+}
+function doSearch(){
+  const q=document.getElementById('search-q').value.trim().toLowerCase(); if(!q) return;
+  const res=POSTS.filter(p=>p.title.toLowerCase().includes(q)||p.excerpt.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+  document.getElementById('cat-title').textContent=`Search: "${q}" — ${res.length} result${res.length!==1?'s':''}`;
+  document.getElementById('cat-grid').innerHTML = res.length ? res.map(p=>`
+    <div class="card" onclick="openPost(${p.id})" style="margin-bottom:.875rem">
+      ${p.image?`<img class="card-img" src="${p.image}" alt="" style="display:block">`:''}
+      <span class="cat-tag">${p.cat}</span>
+      <div class="card-title" style="font-size:15px">${p.title}</div>
+      <div class="card-excerpt">${p.excerpt}</div>
+      <div class="card-footer"><span class="card-date">${fmtDate(p.date)}</span>${dlBadge(p.deadline)}</div>
+    </div>`).join('') : `<div style="padding:2rem;color:var(--text3)">No results for "${q}".</div>`;
+  renderSidebar('sidebar2');
+  showPage('cat-page');
+}
+
+// ═══════════════════════════════════════════
+// OPEN POST
+// ═══════════════════════════════════════════
+let postOpenTime = null;
+function openPost(id){
+  // record time spent on previous post
+  if(postOpenTime!==null){ recordTimeOnPage(Math.round((Date.now()-postOpenTime)/1000)); }
+  postOpenTime = Date.now();
+
+  const p=POSTS.find(x=>x.id===id); if(!p) return;
+  currentPostId=id;
+  p.views++;
+  document.getElementById('edit-post-btn').style.display=isLoggedIn?'block':'none';
+  const pi=document.getElementById('pp-img');
+  if(p.image){pi.src=p.image;pi.style.display='block';}else{pi.style.display='none';}
+  document.getElementById('pp-cat').textContent=p.cat;
+  document.getElementById('pp-title').textContent=p.title;
+  document.getElementById('pp-meta').innerHTML=`<span><strong>By:</strong> ${p.author}</span><span><strong>Posted:</strong> ${fmtDate(p.date)}</span><span><strong>Category:</strong> ${p.cat}</span>${p.location?`<span><strong>Location:</strong> ${p.location}</span>`:''}`;
+  if(p.deadline){
+    const d=daysLeft(p.deadline);
+    document.getElementById('pp-dl').style.display='flex';
+    document.getElementById('pp-dl-text').textContent=`Application Deadline: ${fmtDate(p.deadline)}${d>=0?` (${d} days remaining)`:' — Closed'}`;
+  }else document.getElementById('pp-dl').style.display='none';
+  document.getElementById('pp-body').innerHTML=p.body;
+  renderSidebar('sidebar3');
+  showPage('post-page');
+  refreshAdminMetrics();
+}
+function editCurrentPost(){ if(currentPostId===null) return; loadForEdit(currentPostId); showPage('admin-dashboard'); showPanel('p-new',null); }
+
+// ═══════════════════════════════════════════
+// ADMIN LOGIN
+// ═══════════════════════════════════════════
+function doLogin(){
+  const e=document.getElementById('l-email').value;
+  const p=document.getElementById('l-pass').value;
+  if(e==='admin@careerlink.rw'&&p==='admin123'){
+    isLoggedIn=true; showPage('admin-dashboard'); refreshAdminMetrics(); refreshAdminTable();
+  } else document.getElementById('login-err').classList.add('show');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN PANELS
+// ═══════════════════════════════════════════
+function showPanel(id, btn){
+  document.querySelectorAll('.adm-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn){document.querySelectorAll('.adm-link').forEach(l=>l.classList.remove('active'));btn.classList.add('active');}
+}
+function refreshAdminMetrics(){
+  const n=POSTS.length;
+  if(document.getElementById('sb-count')) document.getElementById('sb-count').textContent=n;
+  if(document.getElementById('m-total')){
+    document.getElementById('m-total').textContent=n;
+    document.getElementById('m-total-ch').textContent=n+' published';
+    const thisMonth=POSTS.filter(p=>p.date.startsWith(new Date().toISOString().substring(0,7))).length;
+    document.getElementById('m-month').textContent=thisMonth;
+    document.getElementById('m-month-ch').textContent=thisMonth>0?'This month':'None this month';
+    const totalViews=POSTS.reduce((s,p)=>s+p.views,0);
+    document.getElementById('m-views').textContent=totalViews.toLocaleString();
+    document.getElementById('m-views-ch').textContent=totalViews>0?'↑ From post clicks':'No views yet';
+    document.getElementById('m-subs').textContent='0';
+    document.getElementById('m-subs-ch').textContent='Newsletter signups';
+  }
+  // recent posts table
+  const rtbl=document.getElementById('dash-recent');
+  if(rtbl) rtbl.innerHTML=POSTS.slice(0,5).map(p=>`<tr>
+    <td>${p.title.substring(0,55)}…</td>
+    <td><span class="t-cat">${p.cat}</span></td>
+    <td>${p.views}</td>
+    <td>${fmtDate(p.date)}</td></tr>`).join('');
+  refreshAnalyticsDisplay();
+}
+function refreshAdminTable(){
+  buildCatDropdown();
+  filterAdminTable('');
+}
+function filterAdminTable(cat){
+  const list=cat?POSTS.filter(p=>p.cat===cat):POSTS;
+  const tbl=document.getElementById('all-posts-tbl'); if(!tbl) return;
+  tbl.innerHTML=list.map(p=>`<tr>
+    <td>${p.title.substring(0,50)}…</td>
+    <td><span class="t-cat">${p.cat}</span></td>
+    <td><span class="t-status">Published</span></td>
+    <td>${p.views}</td>
+    <td>${fmtDate(p.date)}</td>
+    <td>
+      <button class="t-btn" onclick="openPost(${p.id})">View</button>
+      <button class="t-btn" onclick="loadForEdit(${p.id});showPanel('p-new',null)" style="color:var(--accent);border-color:var(--accent-light)">✏️ Edit</button>
+      <button class="t-btn del" onclick="deletePost(${p.id})">Delete</button>
+    </td></tr>`).join('');
+}
+function deletePost(id){
+  if(!confirm('Delete this post?')) return;
+  POSTS=POSTS.filter(p=>p.id!==id);
+  if(editingPostId===id) resetForm();
+  renderHome(); buildNav(); refreshAdminMetrics(); refreshAdminTable();
+}
+
+// ═══════════════════════════════════════════
+// NEW / EDIT POST
+// ═══════════════════════════════════════════
+function loadForEdit(id){
+  const p=POSTS.find(x=>x.id===id); if(!p) return;
+  editingPostId=id;
+  document.getElementById('np-title').value=p.title;
+  document.getElementById('np-body').innerHTML=p.body;
+  document.getElementById('np-excerpt').value=p.excerpt;
+  document.getElementById('np-author').value=p.author;
+  document.getElementById('np-cat').value=p.cat;
+  document.getElementById('np-deadline').value=p.deadline||'';
+  document.getElementById('np-location').value=p.location||'';
+  currentImg=p.image||null;
+  if(p.image){document.getElementById('img-prev').src=p.image;document.getElementById('img-prev').style.display='block';document.getElementById('rm-img').style.display='inline-block';document.getElementById('img-zone-txt').textContent='Image loaded — click to replace';}
+  else resetImgUI();
+  document.getElementById('edit-banner').classList.add('show');
+  document.getElementById('edit-banner-label').textContent=p.title.substring(0,50)+'…';
+  document.getElementById('form-title-label').textContent='Edit Post';
+  document.getElementById('pub-btn').textContent='Update Post ✓';
+  document.getElementById('pub-btn').classList.add('upd');
+  updateWC();
+}
+function resetForm(){
+  editingPostId=null; currentImg=null;
+  ['np-title','np-author','np-deadline','np-location'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('np-body').innerHTML='';
+  document.getElementById('np-excerpt').value='';
+  resetImgUI();
+  document.getElementById('edit-banner').classList.remove('show');
+  document.getElementById('form-title-label').textContent='New Post';
+  document.getElementById('pub-btn').textContent='Publish Now ✓';
+  document.getElementById('pub-btn').classList.remove('upd');
+  document.getElementById('pub-ok').classList.remove('show');
+  document.getElementById('upd-ok').classList.remove('show');
+  updateWC();
+}
+function publishPost(){
+  const title=document.getElementById('np-title').value.trim();
+  const body=document.getElementById('np-body').innerHTML.trim();
+  const cat=document.getElementById('np-cat').value;
+  const author=document.getElementById('np-author').value.trim()||'CareerLink';
+  const excerpt=document.getElementById('np-excerpt').value.trim();
+  const deadline=document.getElementById('np-deadline').value||null;
+  const location=document.getElementById('np-location').value.trim();
+  if(!title||!body){alert('Please add a title and content.');return;}
+  if(editingPostId!==null){
+    const idx=POSTS.findIndex(p=>p.id===editingPostId);
+    if(idx>-1) POSTS[idx]={...POSTS[idx],title,body,cat,author,excerpt:excerpt||body.replace(/<[^>]*>/g,'').substring(0,140)+'…',deadline,location,image:currentImg};
+    renderHome(); buildNav(); refreshAdminMetrics(); refreshAdminTable();
+    const m=document.getElementById('upd-ok'); m.classList.add('show'); setTimeout(()=>{m.classList.remove('show');resetForm();},3000);
+  } else {
+    const newP={id:Date.now(),cat,title,excerpt:excerpt||body.replace(/<[^>]*>/g,'').substring(0,140)+'…',body,author,date:new Date().toISOString().split('T')[0],deadline,location,views:0,status:'published',image:currentImg};
+    POSTS.unshift(newP);
+    renderHome(); buildNav(); refreshAdminMetrics(); refreshAdminTable();
+    resetForm();
+    const m=document.getElementById('pub-ok'); m.classList.add('show'); setTimeout(()=>m.classList.remove('show'),4000);
+  }
+}
+
+// ═══════════════════════════════════════════
+// IMAGE UPLOAD
+// ═══════════════════════════════════════════
+function handleImgUpload(e){ const f=e.target.files[0]; if(f) readImg(f); }
+function handleDrop(e){ e.preventDefault(); document.getElementById('img-zone').classList.remove('over'); const f=e.dataTransfer.files[0]; if(f&&f.type.startsWith('image/')) readImg(f); }
+function readImg(f){
+  if(f.size>5*1024*1024){alert('Max 5MB');return;}
+  const r=new FileReader();
+  r.onload=ev=>{currentImg=ev.target.result;document.getElementById('img-prev').src=currentImg;document.getElementById('img-prev').style.display='block';document.getElementById('rm-img').style.display='inline-block';document.getElementById('img-zone-txt').textContent=f.name+' — click to replace';};
+  r.readAsDataURL(f);
+}
+function removeImg(){ currentImg=null; resetImgUI(); }
+function resetImgUI(){ document.getElementById('img-prev').src=''; document.getElementById('img-prev').style.display='none'; document.getElementById('rm-img').style.display='none'; document.getElementById('img-zone-txt').textContent='Click to upload or drag & drop (PNG, JPG, WebP — max 5MB)'; document.getElementById('img-file').value=''; }
+
+// ═══════════════════════════════════════════
+// RICH EDITOR
+// ═══════════════════════════════════════════
+function fmt(cmd,v){ document.getElementById('np-body').focus(); document.execCommand(cmd,false,v||null); }
+function fmtBlock(t){ document.getElementById('np-body').focus(); document.execCommand('formatBlock',false,t); }
+function insertLink(){ const u=prompt('Enter URL:'); if(u){document.getElementById('np-body').focus();document.execCommand('createLink',false,u);} }
+function updateWC(){ const w=(document.getElementById('np-body').innerText||'').trim().split(/\s+/).filter(Boolean).length; document.getElementById('wc-display').textContent=`${w} words · ${Math.max(1,Math.round(w/200))} min read`; }
+
+// Color pickers
+const TC=['#0f172a','#1e3a5f','#dc2626','#ea580c','#ca8a04','#16a34a','#0891b2','#2563eb','#7c3aed','#db2777','#475569','#ffffff'];
+const HC=['transparent','#fef08a','#dcfce7','#dbeafe','#ede9fe','#fce7f3','#fee2e2','#fff7ed','#e0f2fe','#f1f5f9','#1e3a5f','#0f172a'];
+function buildSwatches(){
+  document.getElementById('tc-swatches').innerHTML=TC.map(c=>`<div class="c-sw" style="background:${c}" onclick="applyTC_direct('${c}')"></div>`).join('');
+  document.getElementById('hc-swatches').innerHTML=HC.map(c=>`<div class="c-sw" style="background:${c};${c==='transparent'?'border-color:#ccc':''}" onclick="applyHC_direct('${c}')"></div>`).join('');
+}
+function toggleDD(id){ const d=document.getElementById(id); const wasOpen=d.classList.contains('open'); document.querySelectorAll('.color-dd').forEach(x=>x.classList.remove('open')); if(!wasOpen) d.classList.add('open'); }
+function applyTC(){ applyTC_direct(document.getElementById('tc-custom').value); }
+function applyTC_direct(c){ document.getElementById('tc-btn').style.background=c; document.getElementById('np-body').focus(); document.execCommand('foreColor',false,c); document.getElementById('tc-dd').classList.remove('open'); }
+function applyHC(){ applyHC_direct(document.getElementById('hc-custom').value); }
+function applyHC_direct(c){ document.getElementById('np-body').focus(); document.execCommand('hiliteColor',false,c==='transparent'?'rgba(0,0,0,0)':c); document.getElementById('hc-dd').classList.remove('open'); }
+document.addEventListener('click',e=>{ if(!e.target.closest('.color-wrap')) document.querySelectorAll('.color-dd').forEach(d=>d.classList.remove('open')); });
+
+// ═══════════════════════════════════════════
+// TICKER
+// ═══════════════════════════════════════════
+function buildTicker(){
+  const items=POSTS.slice(0,6).map(p=>`<span>${p.cat.toUpperCase()}: ${p.title.substring(0,60)}…</span>`);
+  const all=[...items,...items];
+  document.getElementById('ticker-inner').innerHTML=all.join('<span style="color:rgba(255,255,255,.3);margin:0 1.5rem">·</span>');
+}
+
+// ═══════════════════════════════════════════
+// INIT — start session tracking
+// ═══════════════════════════════════════════
+buildSwatches();
+buildNav();
+buildTicker();
+renderHome();
+startSession();
+recordPageView();
+
+// track time when user leaves
+window.addEventListener('beforeunload',()=>{ if(postOpenTime!==null) recordTimeOnPage(Math.round((Date.now()-postOpenTime)/1000)); });
+</script>
+</body>
+</html>
